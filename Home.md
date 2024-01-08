@@ -2,6 +2,22 @@ Welcome to the grist-omnibus-vvf wiki!
 
 ## How to run the container with Podman
 
+This works:
+```
+mkdir -p /home/grist/persist
+sudo setenforce 0
+podman run \
+  -p 9999:80 \
+  -e URL=http://192.168.2.27:9999 \
+  -e TEAM=vvf-ge \
+  -e EMAIL=owner@vigilfuoco.it \
+  -e PASSWORD=topsecret \
+  -v /home/egissi/persist:/persist:Z \
+  --name grist --rm \
+  -it ghcr.io/ict-vvf-genova/grist-omnibus-vvf:main
+```
+
+This does not:
 ```
 mkdir -p /home/grist/persist
 podman run \
