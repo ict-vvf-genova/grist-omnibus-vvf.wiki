@@ -48,3 +48,7 @@ podman run \
   -v $PWD/dex.yaml:/custom/dex.yaml \
   ...
 ```
+
+## Proxy?
+
+https://github.com/traefik/traefik/issues/1110
