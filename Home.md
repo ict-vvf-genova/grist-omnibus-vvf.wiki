@@ -52,3 +52,30 @@ podman run \
 ## Proxy?
 
 https://github.com/traefik/traefik/issues/1110
+
+## systemd service for the container
+
+Source: https://www.tutorialworks.com/podman-systemd/
+
+We want to create a systemd service for the container.
+
+```
+podman generate systemd \
+    --new --name grist \
+    > /etc/systemd/system/grist.service
+```
+
+Check:
+ `$ ls -al /etc/systemd/system/grist.service`
+
+The final step is to enable the service, and start it:
+
+```
+$ systemctl enable grist
+$ systemctl start grist
+```
+
+When the server gets rebooted, systemd will restart the container.
+Let’s check it with:
+
+`$ podman ps`
