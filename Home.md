@@ -21,6 +21,9 @@ podman run \
   -e PASSWORD5=topsecret \
   -e EMAIL6=user5@vigilfuoco.it \
   -e PASSWORD6=topsecret \
+  -e http_proxy=$http_proxy \
+  -e https_proxy=$https_proxy \
+  -e no_proxy=$no_proxy \
   -v /home/grist/persist:/persist:Z \ bind local dir to container dir, :Z relabels for SELinux
   --name grist \
   --rm \ remove automatically created volumes
