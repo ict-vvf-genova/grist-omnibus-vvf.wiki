@@ -3,17 +3,8 @@ Welcome to the grist-omnibus-vvf wiki!
 ## How to run the container with Podman
 
 ```
-podman run
-  --rm \  remove automatically created volumes
-  --detach \  run the container in the background
-  --name grist-omnibus \ assign a name to the container
-  --volume /var/lib/mongo:/data/db:Z \  Create a bind mount. :Z relabel file objects on the shared volumes for SELinux
-  docker.io/library/mongo
-```
-
-```
 mkdir -p /home/grist/persist
-docker run \
+podman run \
   -p 80:80 -p 443:443 \ host:container port mapping
   -e URL=https://apps.ge.dippvf.it \ URL at which Grist will be accessed
   -e HTTPS=auto \ mandatory if URL is https protocol. Can be auto (Let's Encrypt), or manual
@@ -36,4 +27,24 @@ docker run \
   -i \ interactive
   -t \ allocates a pseudo-tty and attach to the standard input
   ghcr.io/ict-vvf-genova/grist-omnibus-vvf  \ image
+```
+
+If providing your own certificate (HTTPS=manual), provide a private key and certificate file as /custom/grist.key and custom/grist.crt respectively:
+
+```
+podman run \
+  ...
+  -e HTTPS=manual \
+  -v $(PWD)/key.pem:/custom/grist.key \
+  -v $(PWD)/cert.pem:/custom/grist.crt \
+  ...
+```
+
+You can change dex.yaml (for example, to fill in keys for Google and Microsoft sign-ins, or to remove them) and then either rebuild the image or (easier) make the custom settings available to the omnibus as /custom/dex.yaml:
+
+```
+podman run \
+  ...
+  -v $PWD/dex.yaml:/custom/dex.yaml \
+  ...
 ```
