@@ -79,3 +79,7 @@ When the server gets rebooted, systemd will restart the container.
 Let’s check it with:
 
 `$ podman ps`
+
+## How to run cron jobs inside a docker container?
+
+Or?
