@@ -4,11 +4,11 @@ Welcome to the grist-omnibus-vvf wiki!
 
 This works:
 ```
-mkdir -p /home/grist/persist
-sudo setenforce 0
+mkdir -p /home/egissi/persist
+export PORT80=8080
 podman run \
-  -p 9999:80 \
-  -e URL=http://192.168.2.27:9999 \
+  -p $PORT80:80 \
+  -e URL=http://$(hostname -f):$PORT80 \
   -e TEAM=vvf-ge \
   -e EMAIL=owner@vigilfuoco.it \
   -e PASSWORD=topsecret \
