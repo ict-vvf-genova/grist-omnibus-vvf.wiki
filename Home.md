@@ -17,6 +17,23 @@ podman run \
   -it ghcr.io/ict-vvf-genova/grist-omnibus-vvf:main
 ```
 
+```
+mkdir -p /home/egissi/persist
+openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout key.pem -out cert.pem
+podman run \
+  -p 80:80 -p 443:443 \
+  -e URL=https://$(hostname -f) \
+  -e HTTPS=manual \
+  -v $(pwd)/key.pem:/custom/grist.key \
+  -v $(pwd)/cert.pem:/custom/grist.crt \
+  -e TEAM=vvf-ge \
+  -e EMAIL=owner@vigilfuoco.it \
+  -e PASSWORD=topsecret \
+  -v /home/egissi/persist:/persist:Z \
+  --name grist --rm \
+  -it ghcr.io/ict-vvf-genova/grist-omnibus-vvf:main
+```
+
 This does not:
 ```
 mkdir -p /home/grist/persist
